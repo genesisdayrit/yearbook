@@ -14,119 +14,131 @@ export default async function CohortPage({ params }: PageProps) {
     notFound();
   }
 
-  // Generate initials for avatar
-  const getInitials = (first: string, last: string) => 
-    `${first.charAt(0)}${last.charAt(0)}`;
+  const tilts = ['tilt-1', 'tilt-2', 'tilt-3', 'tilt-4', 'tilt-5'];
+  const accents = ['bg-accent-1', 'bg-accent-2', 'bg-accent-3', 'bg-accent-4', 'bg-accent-5', 'bg-accent-6'];
 
   return (
-    <div className="bg-ivory min-h-screen">
-      {/* Hero section */}
-      <section className="relative h-[60vh] flex items-end overflow-hidden">
-        {/* Background */}
-        <div 
-          className="absolute inset-0 bg-forest"
-          style={{
-            backgroundImage: `
-              radial-gradient(ellipse at 30% 100%, rgba(184, 115, 51, 0.2) 0%, transparent 50%),
-              radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%)
-            `
-          }}
-        />
-        
-        {/* Large year watermark */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-[30vw] font-light text-cream/[0.03] display-text leading-none">
-            {cohort.year || cohort.slug}
-          </span>
-        </div>
-        
-        {/* Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-8 pb-16">
+    <div className="min-h-screen">
+      {/* Header */}
+      <section className="py-12 px-6 bg-paper/50 border-b-2 border-dashed border-ink/20 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto relative">
           {/* Breadcrumb */}
-          <nav className="text-sm text-cream/50 mb-8 reveal-up">
-            <Link href="/" className="hover:text-cream transition-colors">Archive</Link>
-            <span className="mx-3">·</span>
-            <Link href={`/${orgSlug}`} className="hover:text-cream transition-colors">
-              {cohort.organization?.name}
+          <nav 
+            className="text-sm text-ink/50 mb-6"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            <Link href="/" className="hover:text-ink hover:underline decoration-wavy">home</Link>
+            <span className="mx-2">/</span>
+            <Link href={`/${orgSlug}`} className="hover:text-ink hover:underline decoration-wavy">
+              {cohort.organization?.name?.toLowerCase()}
             </Link>
-            <span className="mx-3">·</span>
-            <span className="text-cream">{cohort.name}</span>
+            <span className="mx-2">/</span>
+            <span className="text-ink">{cohort.name.toLowerCase()}</span>
           </nav>
           
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-end gap-6 justify-between">
             <div>
-              <p className="text-copper text-sm tracking-[0.3em] uppercase mb-4 reveal-up">
+              <div 
+                className="inline-block stamp text-sm text-coral mb-4"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
                 {cohort.organization?.name}
-              </p>
-              <h1 className="display-text text-cream text-5xl md:text-6xl reveal-up delay-1">
-                {cohort.name}
+              </div>
+              
+              <h1 
+                className="text-5xl md:text-7xl text-ink tracking-wide"
+                style={{ fontFamily: "var(--font-title)" }}
+              >
+                {cohort.name.toUpperCase()}
               </h1>
             </div>
             
-            <div className="text-cream/60 text-sm reveal-up delay-2">
-              <span className="text-cream text-3xl display-text">{cohort.members.length}</span>
-              <span className="ml-2">{cohort.members.length === 1 ? 'Member' : 'Members'}</span>
+            <div 
+              className="text-ink/60"
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              <span className="text-3xl text-ink font-bold">{cohort.members.length}</span>
+              <span className="ml-2">
+                {cohort.members.length === 1 ? 'person' : 'people'}
+              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Members grid */}
-      <section className="py-24 px-8">
-        <div className="max-w-7xl mx-auto">
+      {/* Members polaroid wall */}
+      <section className="py-12 px-6">
+        <div className="max-w-6xl mx-auto">
           {/* Section header */}
-          <div className="flex items-center justify-between mb-16">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-px bg-copper" />
-              <p className="text-slate text-sm tracking-[0.2em] uppercase">
-                Class Members
-              </p>
-            </div>
+          <div className="mb-10">
+            <h2 
+              className="text-2xl text-ink tracking-wide"
+              style={{ fontFamily: "var(--font-title)" }}
+            >
+              THE CLASS
+            </h2>
           </div>
 
           {cohort.members.length === 0 ? (
-            <div className="card-elevated rounded-sm p-16 text-center max-w-xl">
-              <p className="text-slate text-lg mb-2">No members yet.</p>
-              <p className="text-slate/60 text-sm">
-                This yearbook is awaiting its first entries.
+            <div className="scrapbook-card p-12 text-center max-w-md tilt-1">
+              <p 
+                className="text-2xl mb-2"
+                style={{ fontFamily: "var(--font-handwriting)" }}
+              >
+                no one here yet
+              </p>
+              <p className="text-ink/60" style={{ fontFamily: "var(--font-mono)" }}>
+                the yearbook is empty
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8">
               {cohort.members.map((member, index) => (
                 <Link
                   key={member.id}
                   href={`/${orgSlug}/${cohortSlug}/member/${member.id}`}
                   className={`
-                    group reveal-up delay-${(index % 5) + 1}
+                    group polaroid transition-all duration-200 hover:scale-105 hover:z-10
+                    ${tilts[index % tilts.length]}
+                    animate-fade-up delay-${(index % 5) + 1}
                   `}
                 >
-                  {/* Portrait */}
-                  <div className="portrait-frame aspect-[3/4] rounded-sm mb-4 flex items-center justify-center overflow-hidden">
+                  {/* Photo area */}
+                  <div className={`aspect-square ${accents[index % accents.length]} flex items-center justify-center relative overflow-hidden photo-fade`}>
                     {member.profilePhoto ? (
                       <img 
                         src={member.profilePhoto} 
                         alt={`${member.firstName} ${member.lastName}`}
-                        className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-cover"
                       />
                     ) : (
-                      <span className="text-3xl text-graphite/40 display-text">
-                        {getInitials(member.firstName, member.lastName)}
+                      <span 
+                        className="text-3xl text-white/80 font-bold"
+                        style={{ fontFamily: "var(--font-handwriting)" }}
+                      >
+                        {member.firstName.charAt(0)}{member.lastName.charAt(0)}
                       </span>
                     )}
                   </div>
                   
                   {/* Name */}
-                  <h3 className="display-text text-lg text-charcoal group-hover:text-copper transition-colors">
-                    {member.firstName} {member.lastName}
-                  </h3>
-                  
-                  {/* Quote preview */}
-                  {member.quote && (
-                    <p className="text-slate text-xs mt-1 line-clamp-2 italic">
-                      "{member.quote}"
+                  <div className="pt-3 text-center">
+                    <p 
+                      className="text-lg text-ink group-hover:text-coral transition-colors"
+                      style={{ fontFamily: "var(--font-handwriting)" }}
+                    >
+                      {member.firstName} {member.lastName}
                     </p>
-                  )}
+                    
+                    {member.quote && (
+                      <p 
+                        className="text-xs text-ink/50 mt-1 line-clamp-2 px-1"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        "{member.quote}"
+                      </p>
+                    )}
+                  </div>
                 </Link>
               ))}
             </div>

@@ -15,93 +15,103 @@ export default async function MemberPage({ params }: PageProps) {
     notFound();
   }
 
-  const getInitials = (first: string, last: string) => 
-    `${first.charAt(0)}${last.charAt(0)}`;
+  const accents = ['bg-accent-1', 'bg-accent-2', 'bg-accent-3', 'bg-accent-4', 'bg-accent-5'];
+  const accentIndex = member.id.charCodeAt(member.id.length - 1) % accents.length;
 
   return (
-    <div className="bg-ivory min-h-screen">
-      {/* Header with parallax */}
-      <section className="relative h-[50vh] flex items-end overflow-hidden">
-        {/* Background */}
-        <div 
-          className="absolute inset-0 bg-charcoal"
-          style={{
-            backgroundImage: `
-              radial-gradient(ellipse at 30% 80%, rgba(184, 115, 51, 0.15) 0%, transparent 50%),
-              radial-gradient(ellipse at 70% 20%, rgba(44, 62, 45, 0.2) 0%, transparent 50%)
-            `
-          }}
-        />
-        
-        {/* Content */}
-        <div className="relative z-10 w-full max-w-5xl mx-auto px-8 pb-16">
+    <div className="min-h-screen">
+      {/* Header */}
+      <section className="py-8 px-6 bg-paper/50 border-b-2 border-dashed border-ink/20">
+        <div className="max-w-4xl mx-auto">
           {/* Breadcrumb */}
-          <nav className="text-sm text-cream/50 mb-8 reveal-up">
-            <Link href="/" className="hover:text-cream transition-colors">Archive</Link>
-            <span className="mx-3">·</span>
-            <Link href={`/${orgSlug}`} className="hover:text-cream transition-colors">
-              {member.organization.name}
+          <nav 
+            className="text-sm text-ink/50 mb-4"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            <Link href="/" className="hover:text-ink hover:underline decoration-wavy">home</Link>
+            <span className="mx-2">/</span>
+            <Link href={`/${orgSlug}`} className="hover:text-ink hover:underline decoration-wavy">
+              {member.organization.name.toLowerCase()}
             </Link>
-            <span className="mx-3">·</span>
-            <Link href={`/${orgSlug}/${cohortSlug}`} className="hover:text-cream transition-colors">
-              {member.cohort.name}
+            <span className="mx-2">/</span>
+            <Link href={`/${orgSlug}/${cohortSlug}`} className="hover:text-ink hover:underline decoration-wavy">
+              {member.cohort.name.toLowerCase()}
             </Link>
           </nav>
-          
-          <h1 className="display-text text-cream text-4xl md:text-5xl lg:text-6xl reveal-up delay-1">
-            {member.firstName} {member.lastName}
-          </h1>
         </div>
       </section>
 
       {/* Profile section */}
-      <section className="py-20 px-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-[280px_1fr] gap-12 md:gap-16">
-            {/* Portrait column */}
-            <div className="reveal-up">
-              <div className="portrait-frame aspect-[3/4] rounded-sm flex items-center justify-center overflow-hidden">
-                {member.profilePhoto ? (
-                  <img 
-                    src={member.profilePhoto} 
-                    alt={`${member.firstName} ${member.lastName}`}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span className="text-5xl text-graphite/40 display-text">
-                    {getInitials(member.firstName, member.lastName)}
-                  </span>
-                )}
+      <section className="py-12 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex flex-col md:flex-row gap-8 md:gap-12">
+            {/* Polaroid portrait */}
+            <div className="flex-shrink-0 mx-auto md:mx-0">
+              <div className="polaroid tilt-1 tape animate-fade-up">
+                <div className={`w-56 h-56 ${accents[accentIndex]} flex items-center justify-center`}>
+                  {member.profilePhoto ? (
+                    <img 
+                      src={member.profilePhoto} 
+                      alt={`${member.firstName} ${member.lastName}`}
+                      className="w-full h-full object-cover photo-fade"
+                    />
+                  ) : (
+                    <span 
+                      className="text-6xl text-white/80 font-bold"
+                      style={{ fontFamily: "var(--font-handwriting)" }}
+                    >
+                      {member.firstName.charAt(0)}{member.lastName.charAt(0)}
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* Info column */}
-            <div className="reveal-up delay-1">
-              <div className="mb-8">
-                <p className="text-copper text-sm tracking-[0.2em] uppercase mb-2">
-                  {member.cohort.name}
-                </p>
-                <p className="text-slate text-sm">
-                  {member.organization.name}
-                </p>
+            {/* Info */}
+            <div className="flex-1 animate-fade-up delay-1">
+              {/* Stamp */}
+              <div 
+                className="inline-block stamp text-xs text-coral mb-4"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                {member.cohort.name}
               </div>
+              
+              {/* Name */}
+              <h1 
+                className="text-4xl md:text-6xl text-ink tracking-wide mb-4"
+                style={{ fontFamily: "var(--font-title)" }}
+              >
+                {member.firstName.toUpperCase()} {member.lastName.toUpperCase()}
+              </h1>
 
+              {/* Quote */}
               {member.quote && (
-                <blockquote className="pull-quote text-2xl md:text-3xl text-charcoal display-text leading-snug mb-8">
-                  {member.quote}
-                </blockquote>
+                <div className="retro-quote mb-6">
+                  <p 
+                    className="text-xl text-ink/80"
+                    style={{ fontFamily: "var(--font-handwriting)" }}
+                  >
+                    {member.quote}
+                  </p>
+                </div>
               )}
 
+              {/* Bio */}
               {member.bio && (
-                <p className="text-graphite leading-relaxed text-lg">
+                <p 
+                  className="text-ink/70 leading-relaxed"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
                   {member.bio}
                 </p>
               )}
               
-              {/* Decorative divider */}
-              <div className="my-12 flex items-center gap-4">
-                <div className="flex-1 h-px bg-gradient-to-r from-copper/40 to-transparent" />
-                <span className="text-copper text-xs">◆</span>
+              {/* Divider */}
+              <div className="my-8 flex items-center gap-4">
+                <div className="h-0.5 flex-1 bg-ink/10"></div>
+                <div className="w-2 h-2 bg-ink/20 rotate-45"></div>
+                <div className="h-0.5 flex-1 bg-ink/10"></div>
               </div>
             </div>
           </div>
@@ -109,13 +119,15 @@ export default async function MemberPage({ params }: PageProps) {
       </section>
 
       {/* Signatures section */}
-      <section className="py-16 px-8 bg-parchment texture-overlay">
-        <div className="max-w-5xl mx-auto">
+      <section className="py-12 px-6 bg-paper/30 notebook-lines">
+        <div className="max-w-4xl mx-auto">
           {/* Section header */}
-          <div className="flex items-center gap-4 mb-12">
-            <div className="w-12 h-px bg-copper" />
-            <h2 className="display-text text-2xl text-charcoal">
-              Yearbook Signatures
+          <div className="mb-8">
+            <h2 
+              className="text-3xl text-ink tracking-wide"
+              style={{ fontFamily: "var(--font-title)" }}
+            >
+              SIGNATURES
             </h2>
           </div>
 
@@ -123,52 +135,71 @@ export default async function MemberPage({ params }: PageProps) {
           <SignatureForm recipientId={member.id} recipientName={member.firstName} />
 
           {/* Existing Signatures */}
-          <div className="mt-12 space-y-6">
+          <div className="mt-10 space-y-6">
             {member.signatures.length === 0 ? (
-              <div className="card-elevated rounded-sm p-12 text-center">
-                <p className="text-slate">
-                  No signatures yet. Be the first to sign {member.firstName}'s yearbook.
+              <div className="scrapbook-card p-8 text-center tilt-1">
+                <p 
+                  className="text-xl text-ink/60"
+                  style={{ fontFamily: "var(--font-handwriting)" }}
+                >
+                  no signatures yet — be the first
                 </p>
               </div>
             ) : (
-              member.signatures.map((sig, index) => (
-                <div 
-                  key={sig.id} 
-                  className={`
-                    card-elevated rounded-sm p-8
-                    reveal-up delay-${(index % 4) + 1}
-                  `}
+              <>
+                <p 
+                  className="text-ink/60 text-sm"
+                  style={{ fontFamily: "var(--font-mono)" }}
                 >
-                  {/* Message in handwriting style */}
-                  <p 
-                    className="text-xl text-graphite leading-relaxed mb-6"
-                    style={{ fontFamily: "var(--font-handwriting), cursive" }}
+                  [ {member.signatures.length} signature{member.signatures.length !== 1 ? 's' : ''} ]
+                </p>
+                
+                {member.signatures.map((sig, index) => (
+                  <div 
+                    key={sig.id} 
+                    className={`
+                      scrapbook-card p-6 
+                      ${index % 2 === 0 ? 'tilt-1' : 'tilt-2'}
+                      animate-fade-up delay-${(index % 5) + 1}
+                    `}
                   >
-                    {sig.message}
-                  </p>
-                  
-                  {/* Author info */}
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-charcoal/10 flex items-center justify-center">
-                      <span className="text-sm text-charcoal/60">
-                        {sig.author?.firstName?.charAt(0) || '?'}
-                      </span>
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-charcoal">
-                        {sig.author ? `${sig.author.firstName} ${sig.author.lastName}` : 'Unknown'}
-                      </p>
-                      <p className="text-xs text-slate">
-                        {new Date(sig.createdAt).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric'
-                        })}
-                      </p>
+                    {/* Message */}
+                    <p 
+                      className="text-xl text-ink leading-relaxed mb-4"
+                      style={{ fontFamily: "var(--font-handwriting)" }}
+                    >
+                      {sig.message}
+                    </p>
+                    
+                    {/* Author */}
+                    <div className="flex items-center gap-3 pt-4 border-t border-dashed border-ink/20">
+                      <div className={`w-8 h-8 rounded-full ${accents[(index + 2) % accents.length]} flex items-center justify-center`}>
+                        <span className="text-sm text-white font-bold">
+                          {sig.author?.firstName?.charAt(0) || '?'}
+                        </span>
+                      </div>
+                      <div>
+                        <p 
+                          className="text-sm font-medium text-ink"
+                          style={{ fontFamily: "var(--font-handwriting)" }}
+                        >
+                          — {sig.author ? `${sig.author.firstName} ${sig.author.lastName}` : 'anonymous'}
+                        </p>
+                        <p 
+                          className="text-xs text-ink/50"
+                          style={{ fontFamily: "var(--font-mono)" }}
+                        >
+                          {new Date(sig.createdAt).toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric'
+                          })}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))
+                ))}
+              </>
             )}
           </div>
         </div>

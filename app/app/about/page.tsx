@@ -1,96 +1,122 @@
 export default function AboutPage() {
   return (
-    <div className="bg-ivory min-h-screen">
-      {/* Hero */}
-      <section className="relative h-[60vh] flex items-end overflow-hidden">
-        <div 
-          className="absolute inset-0 bg-midnight"
-          style={{
-            backgroundImage: `
-              radial-gradient(ellipse at 50% 100%, rgba(184, 115, 51, 0.15) 0%, transparent 60%)
-            `
-          }}
-        />
-        
-        <div className="relative z-10 w-full max-w-4xl mx-auto px-8 pb-16">
-          <p className="text-copper text-sm tracking-[0.3em] uppercase mb-6 reveal-up">
-            About
-          </p>
-          <h1 className="display-text text-cream text-5xl md:text-6xl lg:text-7xl reveal-up delay-1">
-            The Art of<br />
-            <em className="font-normal">Remembering</em>
+    <div className="min-h-screen">
+      {/* Header */}
+      <section className="py-16 px-6 bg-paper/50 border-b-2 border-dashed border-ink/20 relative overflow-hidden">
+        <div className="max-w-3xl mx-auto text-center">
+          <h1 
+            className="text-6xl md:text-7xl text-ink tracking-wide mb-4"
+            style={{ fontFamily: "var(--font-title)" }}
+          >
+            ABOUT
           </h1>
+          <p 
+            className="text-ink/60"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            [ what this is ]
+          </p>
         </div>
       </section>
 
       {/* Content */}
-      <section className="py-24 px-8">
+      <section className="py-12 px-6">
         <div className="max-w-3xl mx-auto">
-          <div className="prose prose-lg">
-            <p className="text-xl text-graphite leading-relaxed mb-8 reveal-up">
-              <span className="display-text text-charcoal">Yearbook</span> is a digital platform 
-              dedicated to preserving the connections and moments that define our shared experiences.
+          {/* Main card */}
+          <div className="scrapbook-card p-8 mb-8 tilt-1 animate-fade-up">
+            <p 
+              className="text-2xl text-ink leading-relaxed mb-6"
+              style={{ fontFamily: "var(--font-handwriting)" }}
+            >
+              remember passing around yearbooks at the end of the year? 
+              getting people to sign them with messages and inside jokes? 
             </p>
-
-            <p className="text-graphite leading-relaxed mb-8 reveal-up delay-1">
-              We believe that the simple act of signing a yearbook—leaving a personal message 
-              for a friend, a classmate, a colleague—carries profound meaning. These messages 
-              become time capsules, capturing the essence of relationships at a specific moment 
-              in our lives.
+            
+            <p 
+              className="text-ink/70 leading-relaxed"
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              this is that, but online. a digital scrapbook for schools, 
+              bootcamps, groups, whatever. sign each other's pages,
+              leave memories, keep them forever.
             </p>
-
-            <div className="my-16 flex items-center gap-6 reveal-up delay-2">
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-copper/40 to-transparent" />
-              <span className="text-copper text-sm">◆</span>
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent via-copper/40 to-transparent" />
-            </div>
           </div>
 
-          {/* Features */}
-          <div className="grid md:grid-cols-2 gap-12 my-16">
-            <div className="reveal-up delay-1">
-              <div className="text-copper text-3xl mb-4 display-text">01</div>
-              <h3 className="display-text text-xl text-charcoal mb-3">Organizations</h3>
-              <p className="text-slate leading-relaxed">
-                Schools, bootcamps, companies, and communities can create their own 
-                yearbook collections, organized by cohort or graduating class.
+          {/* Feature cards */}
+          <div className="grid md:grid-cols-2 gap-6 mb-12">
+            <div className="scrapbook-card p-6 tilt-2 tape animate-fade-up delay-1">
+              <h3 
+                className="text-xl font-bold text-ink mb-2"
+                style={{ fontFamily: "var(--font-handwriting)" }}
+              >
+                organizations
+              </h3>
+              <p 
+                className="text-ink/60 text-sm"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                schools, bootcamps, clubs — 
+                anywhere people graduate together
               </p>
             </div>
             
-            <div className="reveal-up delay-2">
-              <div className="text-copper text-3xl mb-4 display-text">02</div>
-              <h3 className="display-text text-xl text-charcoal mb-3">Member Profiles</h3>
-              <p className="text-slate leading-relaxed">
-                Each person receives a dedicated page featuring their photo, biography, 
-                and a memorable quote that captures their essence.
+            <div className="scrapbook-card p-6 tilt-4 tape animate-fade-up delay-2">
+              <h3 
+                className="text-xl font-bold text-ink mb-2"
+                style={{ fontFamily: "var(--font-handwriting)" }}
+              >
+                cohorts
+              </h3>
+              <p 
+                className="text-ink/60 text-sm"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                class of 2024, spring batch, 
+                group 7... you get it
               </p>
             </div>
             
-            <div className="reveal-up delay-3">
-              <div className="text-copper text-3xl mb-4 display-text">03</div>
-              <h3 className="display-text text-xl text-charcoal mb-3">Digital Signatures</h3>
-              <p className="text-slate leading-relaxed">
-                Just like passing around a physical yearbook, leave heartfelt messages 
-                on your friends' pages that they'll treasure forever.
+            <div className="scrapbook-card p-6 tilt-1 tape animate-fade-up delay-3">
+              <h3 
+                className="text-xl font-bold text-ink mb-2"
+                style={{ fontFamily: "var(--font-handwriting)" }}
+              >
+                profiles
+              </h3>
+              <p 
+                className="text-ink/60 text-sm"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                everyone gets a page with 
+                their photo, bio, and quote
               </p>
             </div>
             
-            <div className="reveal-up delay-4">
-              <div className="text-copper text-3xl mb-4 display-text">04</div>
-              <h3 className="display-text text-xl text-charcoal mb-3">Eternal Archive</h3>
-              <p className="text-slate leading-relaxed">
-                Unlike physical yearbooks that fade or get lost, digital yearbooks 
-                remain accessible and pristine for years to come.
+            <div className="scrapbook-card p-6 tilt-3 tape animate-fade-up delay-4">
+              <h3 
+                className="text-xl font-bold text-ink mb-2"
+                style={{ fontFamily: "var(--font-handwriting)" }}
+              >
+                signatures
+              </h3>
+              <p 
+                className="text-ink/60 text-sm"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                sign your friends' yearbooks 
+                with messages they'll keep
               </p>
             </div>
           </div>
 
           {/* Tech note */}
-          <div className="card-elevated rounded-sm p-8 reveal-up delay-5">
-            <p className="text-slate text-sm">
-              <span className="text-charcoal font-medium">Built with care</span> using 
-              Next.js 15, React 19, and Tailwind CSS. Data is persisted in a 
-              simple JSON file for portability and ease of development.
+          <div className="scrapbook-card p-6 tilt-2 animate-fade-up delay-5">
+            <p 
+              className="text-ink/60 text-sm"
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              <span className="text-ink">built with:</span> next.js 15, react 19, 
+              tailwind css. data saved in a json file for simplicity.
             </p>
           </div>
         </div>

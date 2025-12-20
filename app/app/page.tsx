@@ -4,79 +4,89 @@ import { getOrganizations } from "@/lib/db";
 export default async function HomePage() {
   const organizations = await getOrganizations();
 
+  const tilts = ['tilt-1', 'tilt-2', 'tilt-3', 'tilt-4', 'tilt-5'];
+  const accents = ['bg-accent-1', 'bg-accent-2', 'bg-accent-3', 'bg-accent-4', 'bg-accent-5', 'bg-accent-6'];
+
   return (
-    <div className="bg-ivory">
-      {/* Hero with parallax */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        {/* Parallax background */}
-        <div 
-          className="absolute inset-0 bg-midnight"
-          style={{
-            backgroundImage: `
-              radial-gradient(ellipse at 30% 20%, rgba(184, 115, 51, 0.15) 0%, transparent 50%),
-              radial-gradient(ellipse at 70% 80%, rgba(44, 62, 45, 0.2) 0%, transparent 50%)
-            `
-          }}
-        />
-        
-        {/* Grain texture */}
-        <div className="absolute inset-0 texture-overlay" />
-        
-        {/* Decorative lines */}
-        <div className="absolute top-1/4 left-0 w-32 h-px bg-gradient-to-r from-transparent via-copper/40 to-transparent" />
-        <div className="absolute bottom-1/4 right-0 w-48 h-px bg-gradient-to-r from-transparent via-copper/40 to-transparent" />
-        
-        {/* Content */}
-        <div className="relative z-10 text-center px-8 max-w-4xl mx-auto">
-          <p className="text-copper text-sm tracking-[0.3em] uppercase mb-8 reveal-up">
-            Digital Archive
+    <div className="min-h-screen">
+      {/* Hero section */}
+      <section className="py-16 md:py-24 px-6 relative overflow-hidden">
+        <div className="max-w-4xl mx-auto text-center relative">
+          {/* Main title */}
+          <div className="mb-8 animate-fade-up">
+            <span 
+              className="inline-block text-7xl md:text-9xl text-ink tracking-wider"
+              style={{ fontFamily: "var(--font-title)" }}
+            >
+              YEARBOOK
+            </span>
+          </div>
+          
+          {/* Subtitle */}
+          <p 
+            className="text-lg md:text-xl text-ink/70 mb-6 animate-fade-up delay-1"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            [ a place for memories & signatures ]
           </p>
           
-          <h1 className="display-text text-cream text-5xl md:text-7xl lg:text-8xl mb-8 reveal-up delay-1">
-            Moments That<br />
-            <em className="font-normal">Define Us</em>
-          </h1>
-          
-          <p className="text-cream/60 text-lg md:text-xl max-w-xl mx-auto mb-12 reveal-up delay-2 body-text">
-            A curated collection of yearbooks, preserving the connections 
-            and memories that shape our collective story.
+          {/* Tagline */}
+          <p 
+            className="text-2xl md:text-3xl text-ink/80 mb-10 animate-fade-up delay-2"
+            style={{ fontFamily: "var(--font-handwriting)" }}
+          >
+            don't forget to sign mine
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center reveal-up delay-3">
-            <Link href="#organizations" className="btn-primary">
-              Explore Archive
+          {/* CTA buttons */}
+          <div className="flex flex-wrap gap-4 justify-center animate-fade-up delay-3">
+            <Link href="#orgs" className="btn-retro doodle-arrow">
+              browse yearbooks
             </Link>
-            <Link href="/about" className="btn-secondary border-cream/30 text-cream hover:bg-cream hover:text-charcoal">
-              Learn More
+            <Link href="/about" className="btn-outline">
+              what is this?
             </Link>
           </div>
         </div>
         
-        {/* Scroll indicator */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-          <div className="scroll-indicator" />
+        {/* Decorative polaroids */}
+        <div className="hidden lg:block absolute -bottom-10 -left-10 polaroid tilt-1 w-32 opacity-60">
+          <div className="aspect-square bg-dusty-rose/30"></div>
+        </div>
+        <div className="hidden lg:block absolute top-1/3 -right-5 polaroid tilt-4 w-28 opacity-50">
+          <div className="aspect-square bg-sky/30"></div>
         </div>
       </section>
 
       {/* Organizations section */}
-      <section id="organizations" className="py-32 px-8 bg-parchment texture-overlay">
-        <div className="max-w-7xl mx-auto">
+      <section id="orgs" className="py-16 px-6 bg-paper/50">
+        <div className="max-w-6xl mx-auto">
           {/* Section header */}
-          <div className="text-center mb-20">
-            <p className="text-copper text-sm tracking-[0.3em] uppercase mb-4">
-              The Collection
-            </p>
-            <h2 className="display-text text-charcoal text-4xl md:text-5xl mb-6">
-              Organizations
+          <div className="mb-12">
+            <div className="flex items-center gap-4 mb-4">
+              <div className="h-0.5 w-12 bg-ink/30"></div>
+              <span 
+                className="text-sm uppercase tracking-widest text-ink/60"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                select
+              </span>
+            </div>
+            <h2 
+              className="text-5xl md:text-6xl text-ink tracking-wide"
+              style={{ fontFamily: "var(--font-title)" }}
+            >
+              ORGANIZATIONS
             </h2>
-            <div className="decorative-line w-24 mx-auto" />
           </div>
 
           {organizations.length === 0 ? (
-            <div className="card-elevated rounded-sm p-16 text-center max-w-xl mx-auto">
-              <p className="text-slate text-lg mb-2">No organizations yet.</p>
-              <p className="text-slate/60 text-sm">
-                The archive awaits its first entries.
+            <div className="scrapbook-card p-12 text-center max-w-md mx-auto tilt-1">
+              <p className="text-2xl mb-2" style={{ fontFamily: "var(--font-handwriting)" }}>
+                nothing here yet
+              </p>
+              <p className="text-ink/60" style={{ fontFamily: "var(--font-mono)" }}>
+                add some orgs to get started
               </p>
             </div>
           ) : (
@@ -86,51 +96,44 @@ export default async function HomePage() {
                   key={org.id}
                   href={`/${org.slug}`}
                   className={`
-                    group card-elevated rounded-sm overflow-hidden
-                    reveal-up delay-${(index % 4) + 1}
+                    scrapbook-card p-6 transition-all duration-200
+                    ${tilts[index % tilts.length]}
+                    animate-fade-up delay-${(index % 5) + 1}
                   `}
                 >
-                  {/* Card header with gradient */}
-                  <div 
-                    className="h-48 relative"
-                    style={{
-                      background: index % 2 === 0 
-                        ? 'linear-gradient(135deg, #1c1c1c 0%, #3d3d3d 100%)'
-                        : 'linear-gradient(135deg, #2c3e2d 0%, #1c1c1c 100%)'
-                    }}
-                  >
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-6xl font-light text-cream/20 display-text">
-                        {org.name.charAt(0)}
-                      </span>
+                  {/* Washi tape decoration */}
+                  <div className={`washi-tape ${index % 2 === 0 ? 'washi-pink' : 'washi-blue'} w-20 -top-2 left-4`}></div>
+                  
+                  <div className="flex items-start gap-4 pt-4">
+                    {/* Polaroid-style logo */}
+                    <div className="polaroid w-20 flex-shrink-0">
+                      <div className={`aspect-square ${accents[index % accents.length]} flex items-center justify-center`}>
+                        <span className="text-3xl text-white/90 font-bold">
+                          {org.name.charAt(0)}
+                        </span>
+                      </div>
                     </div>
                     
-                    {/* Decorative corner */}
-                    <div className="absolute bottom-4 right-4 w-8 h-8 border-r border-b border-copper/40" />
-                  </div>
-                  
-                  {/* Card content */}
-                  <div className="p-8">
-                    <h3 className="display-text text-2xl text-charcoal mb-3 group-hover:text-copper transition-colors duration-300">
-                      {org.name}
-                    </h3>
-                    
-                    {org.description && (
-                      <p className="text-slate text-sm leading-relaxed mb-6">
-                        {org.description}
-                      </p>
-                    )}
-                    
-                    <div className="flex items-center text-copper text-sm tracking-wide">
-                      <span>View Yearbooks</span>
-                      <svg 
-                        className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        viewBox="0 0 24 24"
+                    <div className="flex-1 pt-2">
+                      <h3 
+                        className="text-2xl font-bold text-ink mb-1"
+                        style={{ fontFamily: "var(--font-handwriting)" }}
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
+                        {org.name}
+                      </h3>
+                      
+                      {org.description && (
+                        <p className="text-ink/60 text-sm" style={{ fontFamily: "var(--font-mono)" }}>
+                          {org.description}
+                        </p>
+                      )}
+                      
+                      <div 
+                        className="mt-4 text-coral text-sm doodle-arrow"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
+                        view yearbooks
+                      </div>
                     </div>
                   </div>
                 </Link>
@@ -140,42 +143,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Philosophy section with parallax */}
-      <section className="relative py-40 px-8 bg-midnight overflow-hidden">
-        {/* Background decoration */}
-        <div 
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-              radial-gradient(circle at 20% 50%, rgba(184, 115, 51, 0.1) 0%, transparent 40%),
-              radial-gradient(circle at 80% 50%, rgba(44, 62, 45, 0.15) 0%, transparent 40%)
-            `
-          }}
-        />
-        
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <div className="grid md:grid-cols-3 gap-16">
-            <div className="reveal-up delay-1">
-              <div className="text-copper text-4xl mb-6 display-text">01</div>
-              <h3 className="text-cream text-lg mb-3 display-text">Preserve</h3>
-              <p className="text-cream/50 text-sm leading-relaxed">
-                Archive the moments and faces that defined each chapter of your journey.
+      {/* Features section */}
+      <section className="py-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="scrapbook-card p-6 tilt-2 tape animate-fade-up delay-1">
+              <h3 
+                className="text-xl font-bold text-ink mb-2"
+                style={{ fontFamily: "var(--font-handwriting)" }}
+              >
+                sign yearbooks
+              </h3>
+              <p className="text-ink/60 text-sm" style={{ fontFamily: "var(--font-mono)" }}>
+                leave messages for your friends like the old days
               </p>
             </div>
             
-            <div className="reveal-up delay-2">
-              <div className="text-copper text-4xl mb-6 display-text">02</div>
-              <h3 className="text-cream text-lg mb-3 display-text">Connect</h3>
-              <p className="text-cream/50 text-sm leading-relaxed">
-                Sign yearbooks with heartfelt messages that transcend time.
+            <div className="scrapbook-card p-6 tilt-4 tape animate-fade-up delay-2">
+              <h3 
+                className="text-xl font-bold text-ink mb-2"
+                style={{ fontFamily: "var(--font-handwriting)" }}
+              >
+                share photos
+              </h3>
+              <p className="text-ink/60 text-sm" style={{ fontFamily: "var(--font-mono)" }}>
+                polaroids and memories from the year
               </p>
             </div>
             
-            <div className="reveal-up delay-3">
-              <div className="text-copper text-4xl mb-6 display-text">03</div>
-              <h3 className="text-cream text-lg mb-3 display-text">Remember</h3>
-              <p className="text-cream/50 text-sm leading-relaxed">
-                Revisit the bonds and memories that shaped who you've become.
+            <div className="scrapbook-card p-6 tilt-1 tape animate-fade-up delay-3">
+              <h3 
+                className="text-xl font-bold text-ink mb-2"
+                style={{ fontFamily: "var(--font-handwriting)" }}
+              >
+                keep forever
+              </h3>
+              <p className="text-ink/60 text-sm" style={{ fontFamily: "var(--font-mono)" }}>
+                digital memories that last
               </p>
             </div>
           </div>

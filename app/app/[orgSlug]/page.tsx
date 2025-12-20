@@ -14,119 +14,123 @@ export default async function OrganizationPage({ params }: PageProps) {
     notFound();
   }
 
+  const tilts = ['tilt-1', 'tilt-2', 'tilt-3', 'tilt-4', 'tilt-5'];
+  const accents = ['bg-accent-1', 'bg-accent-2', 'bg-accent-3', 'bg-accent-4', 'bg-accent-5'];
+
   return (
-    <div className="bg-ivory min-h-screen">
-      {/* Hero section */}
-      <section className="relative h-[70vh] flex items-end overflow-hidden">
-        {/* Background */}
-        <div 
-          className="absolute inset-0 bg-charcoal"
-          style={{
-            backgroundImage: `
-              radial-gradient(ellipse at 50% 100%, rgba(184, 115, 51, 0.2) 0%, transparent 60%),
-              linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%)
-            `
-          }}
-        />
-        
-        {/* Large decorative letter */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-5">
-          <span className="text-[40vw] font-light text-cream display-text leading-none">
-            {org.name.charAt(0)}
-          </span>
-        </div>
-        
-        {/* Content */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-8 pb-16">
+    <div className="min-h-screen">
+      {/* Header */}
+      <section className="py-12 px-6 bg-paper/50 border-b-2 border-dashed border-ink/20 relative">
+        <div className="max-w-6xl mx-auto">
           {/* Breadcrumb */}
-          <nav className="text-sm text-cream/50 mb-8 reveal-up">
-            <Link href="/" className="hover:text-cream transition-colors">Archive</Link>
-            <span className="mx-3">·</span>
-            <span className="text-cream">{org.name}</span>
+          <nav 
+            className="text-sm text-ink/50 mb-6"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            <Link href="/" className="hover:text-ink hover:underline decoration-wavy">home</Link>
+            <span className="mx-2">/</span>
+            <span className="text-ink">{org.name.toLowerCase()}</span>
           </nav>
           
-          <h1 className="display-text text-cream text-5xl md:text-6xl lg:text-7xl mb-4 reveal-up delay-1">
-            {org.name}
-          </h1>
-          
-          {org.description && (
-            <p className="text-cream/60 text-xl max-w-xl reveal-up delay-2">
-              {org.description}
-            </p>
-          )}
+          <div className="flex items-center gap-6">
+            {/* Org logo polaroid */}
+            <div className="polaroid tilt-1 hidden md:block">
+              <div className="w-24 h-24 bg-mustard flex items-center justify-center">
+                <span className="text-4xl text-white font-bold">{org.name.charAt(0)}</span>
+              </div>
+            </div>
+            
+            <div>
+              <h1 
+                className="text-4xl md:text-6xl text-ink tracking-wide"
+                style={{ fontFamily: "var(--font-title)" }}
+              >
+                {org.name.toUpperCase()}
+              </h1>
+              
+              {org.description && (
+                <p 
+                  className="text-ink/60 mt-2 text-lg"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  {org.description}
+                </p>
+              )}
+            </div>
+          </div>
         </div>
-        
-        {/* Decorative elements */}
-        <div className="absolute bottom-0 left-8 w-px h-24 bg-gradient-to-t from-copper to-transparent" />
       </section>
 
-      {/* Cohorts section */}
-      <section className="py-24 px-8 bg-parchment texture-overlay">
-        <div className="max-w-7xl mx-auto">
-          {/* Section header */}
-          <div className="flex items-end justify-between mb-16">
-            <div>
-              <p className="text-copper text-sm tracking-[0.3em] uppercase mb-4">
-                Yearbook Collection
-              </p>
-              <h2 className="display-text text-charcoal text-3xl md:text-4xl">
-                Select a Year
-              </h2>
-            </div>
-            <div className="decorative-line w-32 hidden md:block" />
+      {/* Yearbooks grid */}
+      <section className="py-12 px-6">
+        <div className="max-w-6xl mx-auto">
+          {/* Section label */}
+          <div className="mb-10">
+            <h2 
+              className="text-3xl text-ink tracking-wide"
+              style={{ fontFamily: "var(--font-title)" }}
+            >
+              SELECT A YEAR
+            </h2>
           </div>
 
           {org.cohorts.length === 0 ? (
-            <div className="card-elevated rounded-sm p-16 text-center max-w-xl">
-              <p className="text-slate text-lg mb-2">No yearbooks yet.</p>
-              <p className="text-slate/60 text-sm">
-                This organization's archive is awaiting its first yearbook.
+            <div className="scrapbook-card p-12 text-center max-w-md tilt-1">
+              <p 
+                className="text-2xl mb-2"
+                style={{ fontFamily: "var(--font-handwriting)" }}
+              >
+                no yearbooks yet
+              </p>
+              <p className="text-ink/60" style={{ fontFamily: "var(--font-mono)" }}>
+                check back soon
               </p>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {org.cohorts.map((cohort, index) => (
                 <Link
                   key={cohort.id}
                   href={`/${org.slug}/${cohort.slug}`}
                   className={`
-                    group card-elevated rounded-sm overflow-hidden
-                    reveal-up delay-${(index % 6) + 1}
+                    group scrapbook-card overflow-hidden transition-all duration-200
+                    ${tilts[index % tilts.length]}
+                    animate-fade-up delay-${(index % 5) + 1}
                   `}
                 >
-                  {/* Year display */}
-                  <div className="aspect-[4/3] bg-charcoal relative flex items-center justify-center">
-                    <span className="text-7xl md:text-8xl font-light text-cream/10 display-text group-hover:text-copper/20 transition-colors duration-500">
-                      {cohort.year || cohort.slug}
+                  {/* Year cover */}
+                  <div className={`${accents[index % accents.length]} p-8 text-center relative`}>
+                    <span 
+                      className="text-7xl text-white/90 block tracking-wide"
+                      style={{ fontFamily: "var(--font-title)" }}
+                    >
+                      {cohort.year || '??'}
                     </span>
-                    
-                    {/* Corner accent */}
-                    <div className="absolute top-4 left-4 w-6 h-6 border-t border-l border-copper/40" />
-                    <div className="absolute bottom-4 right-4 w-6 h-6 border-b border-r border-copper/40" />
                   </div>
                   
                   {/* Info */}
-                  <div className="p-6">
-                    <h3 className="display-text text-xl text-charcoal mb-2 group-hover:text-copper transition-colors">
+                  <div className="p-5 bg-aged-white">
+                    <h3 
+                      className="text-xl font-bold text-ink group-hover:text-coral transition-colors"
+                      style={{ fontFamily: "var(--font-handwriting)" }}
+                    >
                       {cohort.name}
                     </h3>
                     
                     {cohort.description && (
-                      <p className="text-slate text-sm line-clamp-2 mb-4">
+                      <p 
+                        className="text-ink/60 text-sm mt-1 line-clamp-2"
+                        style={{ fontFamily: "var(--font-mono)" }}
+                      >
                         {cohort.description}
                       </p>
                     )}
                     
-                    <div className="flex items-center text-copper text-sm tracking-wide">
-                      <span>Open Yearbook</span>
-                      <svg 
-                        className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
+                    <div 
+                      className="mt-4 text-coral text-sm doodle-arrow"
+                      style={{ fontFamily: "var(--font-mono)" }}
+                    >
+                      open yearbook
                     </div>
                   </div>
                 </Link>
