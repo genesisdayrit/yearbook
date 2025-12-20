@@ -1,0 +1,197 @@
+{
+  "organizations": [
+    {
+      "id": "org-1",
+      "name": "Westview High School",
+      "slug": "westview-high",
+      "logoUrl": null,
+      "description": "Home of the Wildcats 🐾",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "org-2",
+      "name": "Tech Bootcamp Academy",
+      "slug": "tech-bootcamp",
+      "logoUrl": null,
+      "description": "Building the next generation of developers",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "cohort-1",
+      "name": "Class of 2024",
+      "slug": "2024",
+      "year": 2024,
+      "description": "The graduating class of 2024",
+      "coverImageUrl": null,
+      "organizationId": "org-1",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "cohort-2",
+      "name": "Class of 2025",
+      "slug": "2025",
+      "year": 2025,
+      "description": "The graduating class of 2025",
+      "coverImageUrl": null,
+      "organizationId": "org-1",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "cohort-3",
+      "name": "Spring 2024 Cohort",
+      "slug": "spring-2024",
+      "year": 2024,
+      "description": "Full-stack web development bootcamp",
+      "coverImageUrl": null,
+      "organizationId": "org-2",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "cohortMembers": [
+    {
+      "id": "member-1",
+      "firstName": "Emma",
+      "lastName": "Johnson",
+      "email": "emma@example.com",
+      "bio": "Aspiring software engineer and coffee enthusiast",
+      "quote": "The future belongs to those who believe in the beauty of their dreams.",
+      "profilePhoto": null,
+      "cohortId": "cohort-1",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "member-2",
+      "firstName": "Liam",
+      "lastName": "Chen",
+      "email": "liam@example.com",
+      "bio": "Basketball player, math nerd, and future architect",
+      "quote": "Don't count the days, make the days count.",
+      "profilePhoto": null,
+      "cohortId": "cohort-1",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "member-3",
+      "firstName": "Sofia",
+      "lastName": "Rodriguez",
+      "email": "sofia@example.com",
+      "bio": "Drama club president and aspiring actress",
+      "quote": "All the world's a stage.",
+      "profilePhoto": null,
+      "cohortId": "cohort-1",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "member-4",
+      "firstName": "Noah",
+      "lastName": "Williams",
+      "email": "noah@example.com",
+      "bio": "Debate team captain and pre-law student",
+      "quote": "The only way to do great work is to love what you do.",
+      "profilePhoto": null,
+      "cohortId": "cohort-1",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "member-5",
+      "firstName": "Olivia",
+      "lastName": "Kim",
+      "email": "olivia@example.com",
+      "bio": "Valedictorian, chess champion, and science olympiad medalist",
+      "quote": "Stay curious.",
+      "profilePhoto": null,
+      "cohortId": "cohort-1",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "member-6",
+      "firstName": "Marcus",
+      "lastName": "Thompson",
+      "email": "marcus@example.com",
+      "bio": "Full-stack developer in training, former accountant",
+      "quote": "It's never too late to learn something new.",
+      "profilePhoto": null,
+      "cohortId": "cohort-3",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "member-7",
+      "firstName": "Aisha",
+      "lastName": "Patel",
+      "email": "aisha@example.com",
+      "bio": "UX enthusiast transitioning from graphic design",
+      "quote": "Design is intelligence made visible.",
+      "profilePhoto": null,
+      "cohortId": "cohort-3",
+      "createdAt": "2024-01-01T00:00:00.000Z",
+      "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "1766191835458-vnzqrjpj4",
+      "firstName": "Genesis",
+      "lastName": "",
+      "cohortId": "cohort-3",
+      "createdAt": "2025-12-20T00:50:35.459Z",
+      "updatedAt": "2025-12-20T00:50:35.459Z"
+    },
+    {
+      "id": "1766191898310-ida6v9hoj",
+      "firstName": "Sharon",
+      "lastName": "",
+      "cohortId": "cohort-3",
+      "createdAt": "2025-12-20T00:51:38.310Z",
+      "updatedAt": "2025-12-20T00:51:38.310Z"
+    }
+  ],
+  "photos": [],
+  "signatures": [
+    {
+      "id": "sig-1",
+      "message": "Emma! It's been amazing sitting next to you in AP Calc. Never forget our study sessions! Stay awesome! 🌟",
+      "authorId": "member-2",
+      "recipientId": "member-1",
+      "createdAt": "2024-05-15T00:00:00.000Z"
+    },
+    {
+      "id": "sig-2",
+      "message": "You're going to be a star! Can't wait to see you on Broadway someday. HAGS! 💫",
+      "authorId": "member-1",
+      "recipientId": "member-3",
+      "createdAt": "2024-05-15T00:00:00.000Z"
+    },
+    {
+      "id": "sig-3",
+      "message": "Great debates this year! You always kept me on my toes. Good luck at Harvard!",
+      "authorId": "member-5",
+      "recipientId": "member-4",
+      "createdAt": "2024-05-16T00:00:00.000Z"
+    },
+    {
+      "id": "1766191835459-4pi7fcqcr",
+      "message": "yoooooo best cohorot ever",
+      "authorId": "1766191835458-vnzqrjpj4",
+      "recipientId": "member-7",
+      "createdAt": "2025-12-20T00:50:35.459Z"
+    },
+    {
+      "id": "1766191898310-y24wqq0h5",
+      "message": "52% next year bruh",
+      "authorId": "1766191898310-ida6v9hoj",
+      "recipientId": "1766191835458-vnzqrjpj4",
+      "createdAt": "2025-12-20T00:51:38.310Z"
+    }
+  ]
+}
