@@ -1,0 +1,105 @@
+// Prisma schema for Yearbook app
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Organizations (schools, companies, bootcamps, etc.)
+// ─────────────────────────────────────────────────────────────
+model Organization {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  logoUrl     String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  cohorts Cohort[]
+}
+
+// ─────────────────────────────────────────────────────────────
+// Cohorts (Class of 2024, Spring Batch, etc.)
+// ─────────────────────────────────────────────────────────────
+model Cohort {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String
+  year          Int?
+  description   String?
+  coverImageUrl String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  members CohortMember[]
+
+  @@unique([organizationId, slug])
+  @@index([organizationId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Cohort Members (individuals in a cohort)
+// ─────────────────────────────────────────────────────────────
+model CohortMember {
+  id           String   @id @default(cuid())
+  firstName    String
+  lastName     String
+  email        String?
+  bio          String?
+  quote        String?  // Yearbook quote
+  profilePhoto String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  cohortId String
+  cohort   Cohort @relation(fields: [cohortId], references: [id], onDelete: Cascade)
+
+  photos             Photo[]
+  signaturesGiven    Signature[] @relation("SignatureAuthor")
+  signaturesReceived Signature[] @relation("SignatureRecipient")
+
+  @@index([cohortId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Photos (uploaded by members)
+// ─────────────────────────────────────────────────────────────
+model Photo {
+  id         String   @id @default(cuid())
+  url        String
+  caption    String?
+  uploadedAt DateTime @default(now())
+
+  uploadedById String
+  uploadedBy   CohortMember @relation(fields: [uploadedById], references: [id], onDelete: Cascade)
+
+  @@index([uploadedById])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Signatures (messages between members - like signing a yearbook)
+// ─────────────────────────────────────────────────────────────
+model Signature {
+  id        String   @id @default(cuid())
+  message   String
+  createdAt DateTime @default(now())
+
+  authorId String
+  author   CohortMember @relation("SignatureAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+
+  recipientId String
+  recipient   CohortMember @relation("SignatureRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+
+  @@unique([authorId, recipientId]) // One signature per author-recipient pair
+  @@index([recipientId])
+}
